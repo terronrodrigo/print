@@ -50,8 +50,13 @@ function syncChatDock() {
   root.classList.toggle("kb-open", kb > 80);
 
   const open = !chat.hidden && !chat.classList.contains("is-min");
+  const navBox = document.querySelector("nav")?.getBoundingClientRect();
+  const navH = navBox ? Math.round(navBox.height) : 52;
+  const topPane = Math.max(160, Math.round(height - sheet - navH - 2));
   root.classList.toggle("chat-open-mobile", open);
-  root.style.setProperty("--chat-reserve", (open ? sheet : 72) + "px");
+  root.style.setProperty("--nav-h", navH + "px");
+  root.style.setProperty("--top-pane", topPane + "px");
+  root.style.setProperty("--chat-reserve", (open ? sheet : 88) + "px");
 }
 
 function setChatMinimized(minimized, persist = false) {

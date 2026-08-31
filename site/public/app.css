@@ -71,10 +71,33 @@ h1 span{display:block;margin-top:14px;color:var(--muted);font-size:.22em;line-he
 @media(max-width:920px){
   .item{grid-template-columns:1fr;gap:8px}
 
-  /* Reserve real document space so the sheet/launcher never eat catalog scroll. */
-  .list{
-    padding-bottom:calc(var(--chat-reserve, 72px) + env(safe-area-inset-bottom, 0px) + 28px);
+  html{
+    scroll-padding-bottom:calc(var(--chat-reserve, 88px) + env(safe-area-inset-bottom, 0px) + 16px);
   }
+
+  /* Minimized: real space so the launcher does not sit on the last row. */
+  .list{
+    padding-bottom:calc(var(--chat-reserve, 88px) + env(safe-area-inset-bottom, 0px) + 20px);
+  }
+
+  /* Open: catalog scrolls in the pane above the sheet — not under a fixed overlay. */
+  html.chat-open-mobile,
+  html.chat-open-mobile body{
+    height:var(--vv-height, 100%);
+    max-height:var(--vv-height, 100%);
+    overflow:hidden;
+  }
+  html.chat-open-mobile body{
+    padding-top:var(--vv-top, 0px);
+  }
+  html.chat-open-mobile nav{position:sticky;top:0;flex:none}
+  html.chat-open-mobile .layout{
+    height:var(--top-pane, calc(var(--vv-height, 100%) - var(--sheet-h, 42svh) - var(--nav-h, 52px)));
+    max-height:var(--top-pane, calc(var(--vv-height, 100%) - var(--sheet-h, 42svh) - var(--nav-h, 52px)));
+    overflow:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  html.chat-open-mobile .list{padding-bottom:28px}
 
   /* Dock is the visual viewport. Fixed-to-layout was painting controls off-screen. */
   .chat-dock{
@@ -92,6 +115,8 @@ h1 span{display:block;margin-top:14px;color:var(--muted);font-size:.22em;line-he
     padding:0 16px calc(12px + env(safe-area-inset-bottom, 0px));
   }
   html.kb-open .chat-dock{padding-bottom:8px}
+  html.chat-open-mobile .chat-dock{padding:0}
+  html.chat-open-mobile .chat{width:100%;margin:0}
   .chat-dock > *{pointer-events:auto}
 
   .chat{
