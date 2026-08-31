@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rodrigo Terron ✳︎ clone</title>
+<meta name="description" content="Lista locked de podcasts e videos, e um clone treinado nas falas públicas de Rodrigo Terron. Não é a pessoa ao vivo.">
+<meta property="og:title" content="Rodrigo Terron clone">
+<meta property="og:image" content="https://rodrigoterron.up.railway.app/assets/social-preview.png">
+<meta name="theme-color" content="#0C0B09">
+<link rel="icon" type="image/png" sizes="32x32" href="https://rodrigoterron.up.railway.app/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Archivo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/app.css?v=20260831-mobile">
+</head>
+<body>
+<nav>
+  <a class="logo" href="https://rodrigoterron.up.railway.app">RT<span class="ast">✳︎</span></a>
+  <div class="nav-links">
+    <a href="https://rodrigoterron.up.railway.app">site</a>
+    <a href="/conversas" aria-current="page">clone</a>
+    <a href="https://rodrigoterron.up.railway.app/brandbook">brandbook</a>
+  </div>
+</nav>
+<main class="layout">
+  <section class="list">
+    <p class="eyebrow">conversas · locked 30/08/2026</p>
+    <h1>Rodrigo Terron<span>clone treinado nas falas públicas. não é a pessoa ao vivo.</span></h1>
+    <p class="note"><b>memória ainda enchendo.</b> O chat lê as transcrições completas. Números de deal que não estão na KB não serão inventados.</p>
+    <div class="filters" id="filters"></div>
+    <div id="groups"></div>
+  </section>
+</main>
+<div class="chat-dock" id="chat-dock">
+  <aside class="chat" id="chat" aria-label="Chat com o clone de Rodrigo Terron">
+    <div class="chat-head">
+      <div class="chat-head-row">
+        <h2>Rodrigo Terron</h2>
+        <span class="chat-label">clone</span>
+        <button id="chat-min" type="button" aria-label="Minimizar chat">minimizar</button>
+      </div>
+    </div>
+    <div class="messages" id="messages"></div>
+    <p class="warn" id="keywarn" hidden>aguardando chave · lista no ar</p>
+    <form class="composer" id="form">
+      <textarea id="input" rows="1" placeholder="Pergunta em português." required></textarea>
+      <button type="submit">enviar</button>
+    </form>
+  </aside>
+  <button id="chat-launcher" class="chat-launcher" type="button" hidden><span aria-hidden="true"></span>Rodrigo Terron</button>
+</div>
+<div id="tx-modal" class="tx-modal" hidden>
+  <div class="tx-card" role="dialog" aria-modal="true" aria-labelledby="tx-title">
+    <button type="button" class="tx-close" id="tx-close">fechar</button>
+    <p class="eyebrow" id="tx-show"></p>
+    <h2 id="tx-title"></h2>
+    <p class="tx-link"><a id="tx-yt" target="_blank" rel="noopener">YouTube</a></p>
+    <pre id="tx-body" class="tx-body"></pre>
+  </div>
+</div>
+<script src="/app.js?v=20260831-mobile"></script>
+</body>
+</html>
