@@ -1,0 +1,30 @@
+{
+  "lockedAt": "2026-08-30",
+  "total": 2,
+  "groups": [
+    {
+      "id": "site",
+      "label": "No site pessoal",
+      "items": [
+        {
+          "yt": "SGjILzIMlxo",
+          "show": "Além do CNPJ #117",
+          "title": "Além do CNPJ #117",
+          "url": "https://youtu.be/SGjILzIMlxo",
+          "hasTranscript": true,
+          "kb": "full",
+          "note": "Hackathons, comunidade e conexões."
+        },
+        {
+          "yt": "x2izxpoOfvA",
+          "show": "Podcafé Tech 2025",
+          "title": "Podcafé Tech 2025",
+          "url": "https://youtu.be/x2izxpoOfvA",
+          "hasTranscript": true,
+          "kb": "full",
+          "note": "Como conectar devs, startups e grandes corporações."
+        }
+      ]
+    }
+  ]
+}
